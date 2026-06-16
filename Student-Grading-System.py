@@ -41,10 +41,13 @@ def grade_calc(score):
             return "A - Excellent"
 
 while True:
+    try:
         name = input("Enter student name: ")
         score = float(input("Enter student score: "))
         grade = grade_calc(score)
         save_to_json(name, score, grade)
+    except ValueError:
+        print("Please enter a correct mark for the student")
 
 
 
