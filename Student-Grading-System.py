@@ -1,5 +1,6 @@
 import os
 import json
+import math
 
 GRADE_FILE = "Grade.json"
 
@@ -31,7 +32,7 @@ def save_to_json(name, score, grade):
 
 
 def grade_calc(score):
-    if score < 0 or score > 100:
+    if not math.isfinite(score) or score < 0 or score > 100:
         raise ValueError("Score must be between 0 and 100.")
 
     if score < 40:
